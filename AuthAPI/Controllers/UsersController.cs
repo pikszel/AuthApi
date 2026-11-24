@@ -2,6 +2,7 @@
 using AuthAPI.Models.DTOs;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace AuthAPI.Controllers
 {
@@ -36,6 +37,64 @@ namespace AuthAPI.Controllers
             await _context.Users.AddAsync(user);
             await _context.SaveChangesAsync();
             return Ok(new { message = $"{user.Name} felvéve." });
+        }
+
+        [HttpGet("alllUsers")]
+        public async Task<IActionResult> GetAllUsers()
+        {
+            var users = await _context.Users.ToListAsync();
+
+            if (users is null)
+            {
+                return NotFound("Nincs user.");
+            }
+            return Ok(users);
+        }
+
+        [HttpGet("byId")]
+        public async Task<IActionResult> GetUserById([FromQuery] Guid id)
+        {
+            var user = await _context.Users.FindAsync(id);
+
+            if (user is null)
+            {
+                return NotFound("Nincs user.");
+            }
+            return Ok(user);
+        }
+
+        [HttpPut("updateUser")]
+        public async Task<IActionResult> UpdateUser([FromBody] UpdateUserDTO updateUserDTO)
+        {
+            var existingUser = await _context.Users.SingleOrDefaultAsync(u => u.Id == updateUserDTO.Id);
+
+            if (existingUser == null)
+            {
+                return NotFound("Nincs user.");
+            }
+            existingUser.Name = updateUserDTO.Name;
+            existingUser.Email = updateUserDTO.Email;
+            existingUser.Password = updateUserDTO.Password;
+
+            _context.Users.Update(existingUser);
+            await _context.SaveChangesAsync();
+
+            return Ok(new { message = $"{existingUser.Name} frissítve." });
+        }
+
+        [HttpDelete("deleteUser")]
+        public async Task<IActionResult> DeleteUser([FromQuery] Guid id)
+        {
+            var user = await _context.Users.SingleOrDefaultAsync(u => u.Id == id);
+
+            if (user is null)
+            {
+                return NotFound(new { message = "NIncs találat." });
+            }
+            _context.Users.Remove(user);
+            await _context.SaveChangesAsync();
+
+            return Ok(new { message = $"{user.Name} törölve" });
         }
     }
 }

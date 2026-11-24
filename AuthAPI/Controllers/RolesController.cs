@@ -3,9 +3,10 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AuthAPI.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("roles")]
     [ApiController]
     public class RolesController : ControllerBase
     {
+
     }
 }
