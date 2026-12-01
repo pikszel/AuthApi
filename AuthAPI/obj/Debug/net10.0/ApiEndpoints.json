@@ -1,5 +1,69 @@
 [
   {
+    "ContainingType": "AuthAPI.Controllers.RolesController",
+    "Method": "CreateRole",
+    "RelativePath": "roles/newRole",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "newRoleDTO",
+        "Type": "AuthAPI.Models.DTOs.NewRoleDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AuthAPI.Controllers.UserRoleController",
+    "Method": "AddRoleToUser",
+    "RelativePath": "userrole/addRoleToUser",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "newUserRoleDTO",
+        "Type": "AuthAPI.Models.DTOs.NewUserRoleDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AuthAPI.Controllers.UserRoleController",
+    "Method": "RemoveRoleFromUser",
+    "RelativePath": "userrole/removeRoleFromUser",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "deleteUserRoleDTO",
+        "Type": "AuthAPI.Models.DTOs.DeleteUserRoleDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AuthAPI.Controllers.UserRoleController",
+    "Method": "GetUserRoles",
+    "RelativePath": "userrole/userAllRoles",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.Guid",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "AuthAPI.Controllers.UsersController",
     "Method": "GetAllUsers",
     "RelativePath": "users/alllUsers",
