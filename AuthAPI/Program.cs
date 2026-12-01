@@ -1,5 +1,6 @@
 
 using AuthAPI.Models;
+using AuthAPI.Services;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
@@ -12,6 +13,8 @@ namespace AuthAPI
             var builder = WebApplication.CreateBuilder(args);
 
             builder.Services.AddDbContext<AuthuserContext>(options => { options.UseMySQL(builder.Configuration.GetConnectionString("Mysql")); });
+
+            builder.Services.AddScoped<PasswordHasher>();
 
             // Add services to the container.
 

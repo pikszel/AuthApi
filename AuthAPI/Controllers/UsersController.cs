@@ -1,5 +1,6 @@
 ﻿using AuthAPI.Models;
 using AuthAPI.Models.DTOs;
+using AuthAPI.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -11,15 +12,19 @@ namespace AuthAPI.Controllers
     public class UsersController : ControllerBase
     {
         private readonly AuthuserContext _context;
+        private readonly PasswordHasher _passwordHasher = new PasswordHasher();
 
-        public UsersController(AuthuserContext context)
+        public UsersController(AuthuserContext context, PasswordHasher passwordHasher)
         {
             _context = context;
+            _passwordHasher = passwordHasher;
         }
 
         [HttpPost("newUser")]
         public async Task<IActionResult> CreateUser([FromBody] NewUserDTO newUserDTO)
         {
+            (var hash, var salt) = _passwordHasher.HashPassword(newUserDTO.Password);
+
             var user = new User
             {
                 Id = Guid.NewGuid(),
