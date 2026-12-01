@@ -95,12 +95,40 @@ namespace AuthAPI.Controllers
 
             if (user is null)
             {
-                return NotFound(new { message = "NIncs találat." });
+                return NotFound(new { message = "Nincs találat." });
             }
             _context.Users.Remove(user);
             await _context.SaveChangesAsync();
 
-            return Ok(new { message = $"{user.Name} törölve" });
+            return Ok(new { message = $"{user.Name} törölve." });
+        }
+
+        [HttpPost("login")]
+        public async Task<IActionResult> Login([FromBody] LoginUserDTO loginUserDTo)
+        {
+            try
+            {
+                var user = await _context.Users.Include(u => u.Roles).SingleOrDefaultAsync(u => u.Email == loginUserDTo.Email);
+
+                if (user is null)
+                {
+                    return NotFound(new { message = "Nincs találat." });
+                }
+
+                var isValid = _passwordHasher.VerifyPassword(loginUserDTo.Password!, user.Password!, user.Salt!);
+
+                if (isValid)
+                {
+                    return StatusCode(200, new { message = $"{user.Name} bejelentkezve." });
+                }
+
+                return StatusCode(401, new { message = "Hibás jelszó." });
+
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(400, new { message = ex.Message });
+            }
         }
     }
 }

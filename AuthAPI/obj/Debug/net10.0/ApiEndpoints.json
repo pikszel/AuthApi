@@ -107,6 +107,22 @@
   },
   {
     "ContainingType": "AuthAPI.Controllers.UsersController",
+    "Method": "Login",
+    "RelativePath": "users/login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "loginUserDTo",
+        "Type": "AuthAPI.Models.DTOs.LoginUserDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AuthAPI.Controllers.UsersController",
     "Method": "CreateUser",
     "RelativePath": "users/newUser",
     "HttpMethod": "POST",
