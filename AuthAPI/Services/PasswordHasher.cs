@@ -13,5 +13,16 @@ namespace AuthAPI.Services
 
             return (Convert.ToBase64String(hashBytes), Convert.ToBase64String(saltBytes));
         }
+
+        public bool VerifyPassword(string password, string storedHash, string storedSalt)
+        {
+            var saltBytes = Convert.FromBase64String(storedSalt);
+            var hmac = new HMACSHA256(saltBytes);
+            var computeHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(password));
+            var storedHashBytes = Convert.FromBase64String(storedHash);
+
+            return CryptographicOperations.FixedTimeEquals(computeHash, storedHashBytes);
+        }
+
     }
 }

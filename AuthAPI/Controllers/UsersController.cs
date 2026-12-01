@@ -23,14 +23,15 @@ namespace AuthAPI.Controllers
         [HttpPost("newUser")]
         public async Task<IActionResult> CreateUser([FromBody] NewUserDTO newUserDTO)
         {
-            (var hash, var salt) = _passwordHasher.HashPassword(newUserDTO.Password);
+            (var hash, var salt) = _passwordHasher.HashPassword(newUserDTO.Password!);
 
             var user = new User
             {
                 Id = Guid.NewGuid(),
                 Name = newUserDTO.Name,
                 Email = newUserDTO.Email,
-                Password = newUserDTO.Password,
+                Password = hash,
+                Salt = salt,
                 RegTime = DateTime.UtcNow
             };
 
