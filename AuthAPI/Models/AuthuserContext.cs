@@ -6,10 +6,6 @@ namespace AuthAPI.Models;
 
 public partial class AuthuserContext : DbContext
 {
-    public AuthuserContext()
-    {
-    }
-
     public AuthuserContext(DbContextOptions<AuthuserContext> options)
         : base(options)
     {

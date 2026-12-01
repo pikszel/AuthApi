@@ -23,6 +23,5 @@ namespace AuthAPI.Services
 
             return CryptographicOperations.FixedTimeEquals(computeHash, storedHashBytes);
         }
-
     }
 }
