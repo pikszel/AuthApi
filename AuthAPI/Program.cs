@@ -1,8 +1,11 @@
 
 using AuthAPI.Models;
 using AuthAPI.Services;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
+using System.Text;
 
 namespace AuthAPI
 {
@@ -17,8 +20,33 @@ namespace AuthAPI
             builder.Services.AddScoped<PasswordHasher>();
             builder.Services.AddScoped<GenerateToken>();
 
-            // Add services to the container.
+            // Autentikációs séma hozzáadása
+            var secret = builder.Configuration.GetSection("Tokens:JWT:secret").Value;
+            var issuer = builder.Configuration.GetSection("Tokens:JWT:issuer").Value;
+            var audience = builder.Configuration.GetSection("Tokens:JWT:audience").Value;
 
+            var key = Encoding.ASCII.GetBytes(secret);
+
+            builder.Services.AddAuthentication(options =>
+            {
+                options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+
+            }).AddJwtBearer(jwt =>
+            {
+                jwt.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuerSigningKey = true,
+                    IssuerSigningKey = new SymmetricSecurityKey(key),
+                    ValidateIssuer = true,
+                    ValidIssuer = issuer,
+                    ValidateAudience = true,
+                    ValidAudience = audience
+                };
+            });
+
+
+            // Add services to the container.
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
@@ -34,8 +62,9 @@ namespace AuthAPI
 
             app.UseHttpsRedirection();
 
-            app.UseAuthorization();
+            app.UseAuthentication();
 
+            app.UseAuthorization();
 
             app.MapControllers();
 

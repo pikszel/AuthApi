@@ -1,5 +1,6 @@
 ﻿using AuthAPI.Models;
 using Microsoft.IdentityModel.Tokens;
+using System.Configuration;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
@@ -8,6 +9,12 @@ namespace AuthAPI.Services
 {
     public class GenerateToken
     {
+        private readonly IConfiguration _configuration;
+
+        public GenerateToken(IConfiguration configuration)
+        {
+            _configuration = configuration;
+        }
         public string Token(Guid id, string email, ICollection<Role> roles)
         {
             var tokenHandler = new JwtSecurityTokenHandler();
@@ -25,8 +32,8 @@ namespace AuthAPI.Services
 
             var tokenDescription = new SecurityTokenDescriptor
             {
-                Audience = "Auth-Client",
-                Issuer = "Auth-Api",
+                Audience = _configuration.GetSection("Tokens:JWT:audience").Value!,
+                Issuer = _configuration.GetSection("Tokens:JWT:issuer").Value!,
                 Subject = new ClaimsIdentity(claimList),
                 Expires = DateTime.UtcNow.AddMinutes(120),
                 SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)

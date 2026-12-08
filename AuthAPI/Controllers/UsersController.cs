@@ -1,6 +1,7 @@
 ﻿using AuthAPI.Models;
 using AuthAPI.Models.DTOs;
 using AuthAPI.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -47,6 +48,7 @@ namespace AuthAPI.Controllers
             return Ok(new { message = $"{user.Name} felvéve." });
         }
 
+        [Authorize (Roles = "admin")]
         [HttpGet("alllUsers")]
         public async Task<IActionResult> GetAllUsers()
         {

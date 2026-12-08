@@ -3,4 +3,5 @@
     <File Path=".gitignore" />
   </Folder>
   <Project Path="AuthAPI/AuthAPI.csproj" />
+  <Project Path="WeatherForeCast/WeatherForeCast.csproj" Id="d9428c00-240c-48d3-bb3c-e2e85902f915" />
 </Solution>
