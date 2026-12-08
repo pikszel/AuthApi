@@ -12,12 +12,14 @@ namespace AuthAPI.Controllers
     public class UsersController : ControllerBase
     {
         private readonly AuthuserContext _context;
-        private readonly PasswordHasher _passwordHasher = new PasswordHasher();
+        private readonly PasswordHasher _passwordHasher;
+        private readonly GenerateToken _generateToken;
 
-        public UsersController(AuthuserContext context, PasswordHasher passwordHasher)
+        public UsersController(AuthuserContext context, PasswordHasher passwordHasher, GenerateToken generateToken)
         {
             _context = context;
             _passwordHasher = passwordHasher;
+            _generateToken = generateToken;
         }
 
         [HttpPost("newUser")]
@@ -119,7 +121,8 @@ namespace AuthAPI.Controllers
 
                 if (isValid)
                 {
-                    return StatusCode(200, new { message = $"{user.Name} bejelentkezve." });
+                    var newToken = _generateToken.Token(user.Id, user.Email!, user.Roles);
+                    return StatusCode(200, new { message = $"{user.Name} bejelentkezve.", token = newToken });
                 }
 
                 return StatusCode(401, new { message = "Hibás jelszó." });

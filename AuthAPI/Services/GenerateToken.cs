@@ -1,4 +1,5 @@
 ﻿using AuthAPI.Models;
+using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
@@ -21,6 +22,19 @@ namespace AuthAPI.Services
             {
                 claimList.Add(new Claim(ClaimTypes.Role, role.Name!));
             }
+
+            var tokenDescription = new SecurityTokenDescriptor
+            {
+                Audience = "Auth-Client",
+                Issuer = "Auth-Api",
+                Subject = new ClaimsIdentity(claimList),
+                Expires = DateTime.UtcNow.AddMinutes(120),
+                SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
+            };
+
+            var token = tokenHandler.CreateToken(tokenDescription);
+            return tokenHandler.WriteToken(token);
+
         }
     }
 }
